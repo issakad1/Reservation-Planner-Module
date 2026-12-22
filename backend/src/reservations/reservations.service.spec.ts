@@ -38,6 +38,19 @@ describe('ReservationsService', () => {
     },
   };
 
+  // The service rejects pickup dates in the past, so pin "now" before the
+  // dates used in these tests. Otherwise they start failing as time passes.
+  beforeAll(() => {
+    jest.useFakeTimers({
+      now: new Date('2025-12-01T00:00:00Z'),
+      doNotFake: ['nextTick', 'setImmediate', 'setTimeout', 'setInterval'],
+    });
+  });
+
+  afterAll(() => {
+    jest.useRealTimers();
+  });
+
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
